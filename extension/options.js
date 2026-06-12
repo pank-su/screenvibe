@@ -60,22 +60,198 @@ const DEFAULT_SETTINGS = {
 
 const fields = {};
 
+const SLIDERS = [
+  { id: "width", min: 280, max: 1200 },
+  { id: "fontSize", min: 12, max: 28 },
+  { id: "opacity", min: 35, max: 100 },
+  { id: "shadow", min: 0, max: 100 },
+  { id: "screenshotQuality", min: 40, max: 95 }
+];
+
 document.addEventListener("DOMContentLoaded", async () => {
   bindFields();
   fields.save.addEventListener("click", saveSettings);
   fields.reset.addEventListener("click", resetSettings);
   fields.openRouterRefresh.addEventListener("click", refreshOpenRouterModels);
-  fields.provider.addEventListener("change", updateProviderBlocks);
+  fields.provider.addEventListener("change", () => {
+    updateProviderBlocks();
+    markDirty();
+  });
+
+  setupSliders();
+  setupTokenToggles();
+  setupHotkeyCapture();
+  setupDirtyTracking();
+  fields.position.addEventListener("change", updatePreview);
+  fields.theme.addEventListener("change", updatePreview);
 
   const settings = await loadSettings();
+  applyUiTheme(settings.visual.theme);
   renderSettings(settings);
   updateProviderBlocks();
+  clearDirty();
+
+  watchThemeChanges();
 });
 
 function bindFields() {
   for (const element of document.querySelectorAll("[id]")) {
     fields[element.id] = element;
   }
+}
+
+/* ---- UI theme follows overlay setting ---- */
+
+function applyUiTheme(theme) {
+  document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+}
+
+function watchThemeChanges() {
+  fields.theme.addEventListener("change", () => applyUiTheme(fields.theme.value));
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local" || !changes[SETTINGS_KEY]) return;
+    const next = changes[SETTINGS_KEY].newValue;
+    if (next?.visual?.theme) applyUiTheme(next.visual.theme);
+  });
+}
+
+/* ---- Sliders bound to hidden number fields ---- */
+
+function setupSliders() {
+  for (const { id } of SLIDERS) {
+    const range = fields[`${id}Range`];
+    const hidden = fields[id];
+    const badge = fields[`${id}Val`];
+    if (!range || !hidden) continue;
+    range.addEventListener("input", () => {
+      hidden.value = range.value;
+      if (badge) badge.textContent = range.value;
+      updatePreview();
+      markDirty();
+    });
+  }
+}
+
+function syncSlider(id, value) {
+  const range = fields[`${id}Range`];
+  const hidden = fields[id];
+  const badge = fields[`${id}Val`];
+  if (hidden) hidden.value = value;
+  if (range) range.value = value;
+  if (badge) badge.textContent = value;
+}
+
+/* ---- Token show/hide ---- */
+
+function setupTokenToggles() {
+  for (const button of document.querySelectorAll("[data-toggle-token]")) {
+    button.addEventListener("click", () => {
+      const input = fields[button.dataset.toggleToken];
+      if (!input) return;
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      button.setAttribute(
+        "aria-label",
+        show ? "Скрыть токен" : "Показать токен"
+      );
+    });
+  }
+}
+
+/* ---- Hotkey capture ---- */
+
+function setupHotkeyCapture() {
+  for (const input of document.querySelectorAll("[data-hotkey]")) {
+    input.addEventListener("focus", () => {
+      input.dataset.prev = input.value;
+      input.value = "";
+      input.placeholder = "Нажмите сочетание…";
+    });
+    input.addEventListener("blur", () => {
+      if (!input.value) input.value = input.dataset.prev || "";
+    });
+    input.addEventListener("keydown", (event) => {
+      event.preventDefault();
+      if (event.key === "Escape") {
+        input.value = input.dataset.prev || "";
+        input.blur();
+        return;
+      }
+      if (event.key === "Backspace" || event.key === "Delete") {
+        input.value = "";
+        return;
+      }
+      const combo = hotkeyFromEvent(event);
+      if (!combo) return;
+      input.value = combo;
+      markDirty();
+    });
+  }
+}
+
+function hotkeyFromEvent(event) {
+  const parts = [];
+  if (event.ctrlKey) parts.push("Ctrl");
+  if (event.altKey) parts.push("Alt");
+  if (event.shiftKey) parts.push("Shift");
+  if (event.metaKey) parts.push("Meta");
+
+  const key = event.key;
+  if (["Control", "Alt", "Shift", "Meta"].includes(key)) return null;
+
+  let name = key;
+  if (key === " ") name = "Space";
+  else if (key.length === 1) name = key.toUpperCase();
+  parts.push(name);
+  return parts.join("+");
+}
+
+/* ---- Dirty tracking ---- */
+
+let dirtyReady = false;
+
+function setupDirtyTracking() {
+  document.addEventListener("input", () => markDirty());
+  document.addEventListener("change", () => markDirty());
+  dirtyReady = true;
+}
+
+function markDirty() {
+  if (!dirtyReady) return;
+  document.body.classList.add("is-dirty");
+}
+
+function clearDirty() {
+  document.body.classList.remove("is-dirty");
+}
+
+/* ---- Live preview ---- */
+
+function updatePreview() {
+  const card = fields.previewCard;
+  if (!card) return;
+  card.dataset.pos = fields.position.value;
+  card.classList.toggle("dark", fields.theme.value === "dark");
+  card.classList.toggle("light", fields.theme.value !== "dark");
+
+  const stageWidth = 1200;
+  const widthPct = Math.max(
+    35,
+    Math.min(92, (Number(fields.width.value) / stageWidth) * 100)
+  );
+  card.style.width = `${widthPct}%`;
+  card.style.fontSize = `${Math.max(10, Number(fields.fontSize.value) * 0.7)}px`;
+  card.style.opacity = String(Number(fields.opacity.value) / 100);
+  card.style.boxShadow = previewShadow(Number(fields.shadow.value));
+}
+
+function previewShadow(level) {
+  const v = Math.max(0, Math.min(100, Number.isNaN(level) ? 40 : level));
+  if (v <= 0) return "none";
+  const y = Math.round(2 + (v / 100) * 12);
+  const blur = Math.round(6 + (v / 100) * 28);
+  const alpha = (0.08 + (v / 100) * 0.34).toFixed(3);
+  return `0 ${y}px ${blur}px rgba(0,0,0,${alpha})`;
 }
 
 async function loadSettings() {
@@ -94,7 +270,6 @@ function renderSettings(settings) {
   fields.urlChangeDelayMs.value = settings.urlChangeDelayMs;
   fields.provider.value = settings.provider;
   fields.prompt.value = settings.prompt;
-  fields.screenshotQuality.value = settings.screenshotQuality;
   fields.temperature.value = settings.temperature;
 
   fields.opencodeToken.value = settings.opencodeGo.token;
@@ -127,11 +302,14 @@ function renderSettings(settings) {
 
   fields.position.value = settings.visual.position;
   fields.theme.value = settings.visual.theme;
-  fields.width.value = settings.visual.width;
-  fields.fontSize.value = settings.visual.fontSize;
-  fields.opacity.value = settings.visual.opacity;
-  fields.shadow.value = settings.visual.shadow == null ? 40 : settings.visual.shadow;
+  syncSlider("width", settings.visual.width);
+  syncSlider("fontSize", settings.visual.fontSize);
+  syncSlider("opacity", settings.visual.opacity);
+  syncSlider("shadow", settings.visual.shadow == null ? 40 : settings.visual.shadow);
+  syncSlider("screenshotQuality", settings.screenshotQuality);
   fields.indicatorEnabled.checked = settings.indicator.enabled;
+
+  updatePreview();
 }
 
 async function saveSettings() {
@@ -198,15 +376,19 @@ async function saveSettings() {
   };
 
   await chrome.storage.local.set({ [SETTINGS_KEY]: settings });
+  applyUiTheme(settings.visual.theme);
   renderSettings(settings);
   updateProviderBlocks();
+  clearDirty();
   showStatus("Сохранено");
 }
 
 async function resetSettings() {
   await chrome.storage.local.set({ [SETTINGS_KEY]: DEFAULT_SETTINGS });
+  applyUiTheme(DEFAULT_SETTINGS.visual.theme);
   renderSettings(DEFAULT_SETTINGS);
   updateProviderBlocks();
+  clearDirty();
   showStatus("Сброшено");
 }
 
@@ -273,10 +455,12 @@ function numberValue(input, min, max) {
 }
 
 function showStatus(text) {
-  fields.status.textContent = text;
+  fields.status.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  fields.status.append(document.createTextNode(text));
   window.setTimeout(() => {
     fields.status.textContent = "";
-  }, 1800);
+  }, 2200);
 }
 
 function mergeSettings(defaults, stored) {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,26 +9,39 @@
   <body>
     <main class="page">
       <header class="topbar">
-        <div>
-          <h1>ScreenVibe</h1>
-          <p>Скриншот страницы, ответ модели и оверлей поверх сайта.</p>
+        <div class="brand">
+          <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="13" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+              <path d="m9 10 2 2 4-4"/>
+            </svg>
+          </span>
+          <div>
+            <h1>ScreenVibe</h1>
+            <p>Скриншот страницы, ответ модели и оверлей поверх сайта.</p>
+          </div>
         </div>
-        <label class="switch">
+        <label class="switch-toggle">
           <input id="enabled" type="checkbox">
+          <span class="track"></span>
           <span>Включено</span>
         </label>
       </header>
 
       <section class="panel">
-        <h2>Сайты и запуск</h2>
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Сайты и запуск
+        </h2>
         <label>
           <span>Где работает расширение</span>
           <textarea id="sitePatterns" rows="4" spellcheck="false"></textarea>
-          <small>По одному правилу на строку. Поддерживаются `*`, `https://example.com/*`, `example.com`.</small>
+          <small>По одному правилу на строку. Поддерживаются <code>*</code>, <code>https://example.com/*</code>, <code>example.com</code>.</small>
         </label>
 
         <div class="grid two">
-          <label class="switch inline">
+          <label class="check">
             <input id="autoOnUrlChange" type="checkbox">
             <span>Делать скриншот при смене ссылки</span>
           </label>
@@ -40,7 +53,10 @@
       </section>
 
       <section class="panel">
-        <h2>Провайдер</h2>
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Провайдер
+        </h2>
         <label>
           <span>Провайдер</span>
           <select id="provider">
@@ -48,13 +64,11 @@
             <option value="openRouter">OpenRouter</option>
           </select>
         </label>
-        <div class="button-row">
-          <button id="openRouterRefresh" type="button">Обновить vision-модели OpenRouter</button>
-        </div>
 
         <div class="provider-block" data-provider-block="opencodeGo">
           <div class="notice">
-            Для Opencode GO используется только модель <strong>kimi-k2.6</strong>.
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>Для Opencode GO используется только модель <strong>kimi-k2.6</strong>.</span>
           </div>
           <label>
             <span>Model</span>
@@ -62,7 +76,12 @@
           </label>
           <label>
             <span>Opencode GO token</span>
-            <input id="opencodeToken" type="password" autocomplete="off">
+            <span class="field-with-action">
+              <input id="opencodeToken" type="password" autocomplete="off">
+              <button class="icon-btn" type="button" data-toggle-token="opencodeToken" aria-label="Показать токен">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </span>
           </label>
           <label>
             <span>Endpoint</span>
@@ -72,11 +91,17 @@
 
         <div class="provider-block" data-provider-block="openRouter">
           <div class="notice">
-            OpenRouter принимает модель в формате `provider/model` и отправляет скриншот как image input с текстовым output.
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>OpenRouter принимает модель в формате <code>provider/model</code> и отправляет скриншот как image input с текстовым output.</span>
           </div>
           <label>
             <span>OpenRouter API key</span>
-            <input id="openRouterToken" type="password" autocomplete="off">
+            <span class="field-with-action">
+              <input id="openRouterToken" type="password" autocomplete="off">
+              <button class="icon-btn" type="button" data-toggle-token="openRouterToken" aria-label="Показать ключ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </span>
           </label>
           <label>
             <span>Endpoint</span>
@@ -87,6 +112,12 @@
             <input id="openRouterModel" type="text" list="openRouterModels" spellcheck="false">
             <datalist id="openRouterModels"></datalist>
           </label>
+          <div class="button-row">
+            <button id="openRouterRefresh" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+              Обновить vision-модели OpenRouter
+            </button>
+          </div>
         </div>
 
         <div class="grid two">
@@ -103,27 +134,34 @@
       </section>
 
       <section class="panel">
-        <h2>Горячие клавиши, мышь и gestures</h2>
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+          Горячие клавиши, мышь и gestures
+        </h2>
         <div class="notice">
-          Браузерные команды задаются в `chrome://extensions/shortcuts`. Ниже настраиваются сочетания, которые работают внутри страницы.
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span>Браузерные команды задаются в <code>chrome://extensions/shortcuts</code>. Ниже настраиваются сочетания, которые работают внутри страницы.</span>
         </div>
 
         <div class="grid two">
           <label>
             <span>Сделать скриншот</span>
-            <input id="captureHotkey" type="text" spellcheck="false">
+            <input id="captureHotkey" type="text" spellcheck="false" readonly placeholder="Кликните и нажмите сочетание" data-hotkey>
           </label>
           <label>
             <span>Скрыть/показать надпись</span>
-            <input id="hideHotkey" type="text" spellcheck="false">
+            <input id="hideHotkey" type="text" spellcheck="false" readonly placeholder="Кликните и нажмите сочетание" data-hotkey>
           </label>
         </div>
 
         <div class="subpanel">
-          <label class="switch inline">
-            <input id="mouseEnabled" type="checkbox">
-            <span>Запуск по кнопке мыши</span>
-          </label>
+          <div class="subpanel-head">
+            <span class="field-group-label">Запуск по кнопке мыши</span>
+            <label class="switch-toggle">
+              <input id="mouseEnabled" type="checkbox">
+              <span class="track"></span>
+            </label>
+          </div>
           <div class="grid two">
             <label>
               <span>Кнопка</span>
@@ -133,20 +171,26 @@
                 <option value="left">Левая</option>
               </select>
             </label>
-            <div class="checks" aria-label="Модификаторы мыши">
-              <label><input id="mouseCtrl" type="checkbox"> Ctrl</label>
-              <label><input id="mouseAlt" type="checkbox"> Alt</label>
-              <label><input id="mouseShift" type="checkbox"> Shift</label>
-              <label><input id="mouseMeta" type="checkbox"> Meta</label>
+            <div>
+              <div class="field-group-label">Модификаторы</div>
+              <div class="checks" aria-label="Модификаторы мыши">
+                <label class="chip"><input id="mouseCtrl" type="checkbox"> Ctrl</label>
+                <label class="chip"><input id="mouseAlt" type="checkbox"> Alt</label>
+                <label class="chip"><input id="mouseShift" type="checkbox"> Shift</label>
+                <label class="chip"><input id="mouseMeta" type="checkbox"> Meta</label>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="subpanel">
-          <label class="switch inline">
-            <input id="toggleMouseEnabled" type="checkbox">
-            <span>Показ/скрытие по клику</span>
-          </label>
+          <div class="subpanel-head">
+            <span class="field-group-label">Показ/скрытие по клику</span>
+            <label class="switch-toggle">
+              <input id="toggleMouseEnabled" type="checkbox">
+              <span class="track"></span>
+            </label>
+          </div>
           <div class="grid two">
             <label>
               <span>Кнопка</span>
@@ -156,20 +200,26 @@
                 <option value="right">Правая</option>
               </select>
             </label>
-            <div class="checks" aria-label="Модификаторы показа и скрытия">
-              <label><input id="toggleMouseCtrl" type="checkbox"> Ctrl</label>
-              <label><input id="toggleMouseAlt" type="checkbox"> Alt</label>
-              <label><input id="toggleMouseShift" type="checkbox"> Shift</label>
-              <label><input id="toggleMouseMeta" type="checkbox"> Meta</label>
+            <div>
+              <div class="field-group-label">Модификаторы</div>
+              <div class="checks" aria-label="Модификаторы показа и скрытия">
+                <label class="chip"><input id="toggleMouseCtrl" type="checkbox"> Ctrl</label>
+                <label class="chip"><input id="toggleMouseAlt" type="checkbox"> Alt</label>
+                <label class="chip"><input id="toggleMouseShift" type="checkbox"> Shift</label>
+                <label class="chip"><input id="toggleMouseMeta" type="checkbox"> Meta</label>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="subpanel">
-          <label class="switch inline">
-            <input id="gestureEnabled" type="checkbox">
-            <span>Запуск mouse gesture правой кнопкой</span>
-          </label>
+          <div class="subpanel-head">
+            <span class="field-group-label">Запуск mouse gesture правой кнопкой</span>
+            <label class="switch-toggle">
+              <input id="gestureEnabled" type="checkbox">
+              <span class="track"></span>
+            </label>
+          </div>
           <label>
             <span>Gesture</span>
             <select id="gesturePattern">
@@ -185,55 +235,108 @@
       </section>
 
       <section class="panel">
-        <h2>Визуальные настройки</h2>
-        <div class="grid two">
-          <label>
-            <span>Позиция</span>
-            <select id="position">
-              <option value="bottom-center">Снизу по центру</option>
-              <option value="top-center">Сверху по центру</option>
-              <option value="bottom-right">Снизу справа</option>
-              <option value="bottom-left">Снизу слева</option>
-            </select>
-          </label>
-          <label>
-            <span>Тема</span>
-            <select id="theme">
-              <option value="dark">Темная</option>
-              <option value="light">Светлая</option>
-            </select>
-          </label>
-          <label>
-            <span>Ширина, px</span>
-            <input id="width" type="number" min="280" max="1200" step="10">
-          </label>
-          <label>
-            <span>Размер текста, px</span>
-            <input id="fontSize" type="number" min="12" max="28" step="1">
-          </label>
-          <label>
-            <span>Непрозрачность, %</span>
-            <input id="opacity" type="number" min="35" max="100" step="1">
-          </label>
-          <label>
-            <span>Тень, %</span>
-            <input id="shadow" type="number" min="0" max="100" step="1">
-          </label>
-          <label>
-            <span>Качество скриншота</span>
-            <input id="screenshotQuality" type="number" min="40" max="95" step="1">
-          </label>
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="12" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 2a10 10 0 1 0 0 20 2.5 2.5 0 0 0 2-4 2.5 2.5 0 0 1 2-4h2a4 4 0 0 0 4-4 10 10 0 0 0-10-8z"/></svg>
+          Визуальные настройки
+        </h2>
+        <div class="visual-layout">
+          <div>
+            <div class="grid two">
+              <label>
+                <span>Позиция</span>
+                <select id="position">
+                  <option value="bottom-center">Снизу по центру</option>
+                  <option value="top-center">Сверху по центру</option>
+                  <option value="bottom-right">Снизу справа</option>
+                  <option value="bottom-left">Снизу слева</option>
+                </select>
+              </label>
+              <label>
+                <span>Тема</span>
+                <select id="theme">
+                  <option value="dark">Темная</option>
+                  <option value="light">Светлая</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="slider">
+              <div class="slider-head">
+                <span>Ширина</span>
+                <span class="value-badge"><span id="widthVal">720</span> px</span>
+              </div>
+              <input id="widthRange" type="range" min="280" max="1200" step="10">
+              <input id="width" type="hidden">
+            </div>
+
+            <div class="slider">
+              <div class="slider-head">
+                <span>Размер текста</span>
+                <span class="value-badge"><span id="fontSizeVal">16</span> px</span>
+              </div>
+              <input id="fontSizeRange" type="range" min="12" max="28" step="1">
+              <input id="fontSize" type="hidden">
+            </div>
+
+            <div class="slider">
+              <div class="slider-head">
+                <span>Непрозрачность</span>
+                <span class="value-badge"><span id="opacityVal">96</span> %</span>
+              </div>
+              <input id="opacityRange" type="range" min="35" max="100" step="1">
+              <input id="opacity" type="hidden">
+            </div>
+
+            <div class="slider">
+              <div class="slider-head">
+                <span>Тень</span>
+                <span class="value-badge"><span id="shadowVal">40</span> %</span>
+              </div>
+              <input id="shadowRange" type="range" min="0" max="100" step="1">
+              <input id="shadow" type="hidden">
+            </div>
+
+            <div class="slider">
+              <div class="slider-head">
+                <span>Качество скриншота</span>
+                <span class="value-badge"><span id="screenshotQualityVal">82</span></span>
+              </div>
+              <input id="screenshotQualityRange" type="range" min="40" max="95" step="1">
+              <input id="screenshotQuality" type="hidden">
+            </div>
+
+            <label class="check">
+              <input id="indicatorEnabled" type="checkbox">
+              <span>Показывать индикацию: скриншот есть / нет</span>
+            </label>
+          </div>
+
+          <div class="preview-pane">
+            <div class="preview-stage">
+              <div id="previewCard" class="preview-card dark" data-pos="bottom-center">
+                <span class="pc-title">ScreenVibe</span>
+                <span>Превью оверлея. Здесь появится ответ модели по скриншоту страницы.</span>
+              </div>
+            </div>
+          </div>
         </div>
-        <label class="switch inline">
-          <input id="indicatorEnabled" type="checkbox">
-          <span>Показывать индикацию: скриншот есть / нет</span>
-        </label>
       </section>
 
       <footer class="actions">
         <span id="status" role="status"></span>
-        <button id="reset" type="button">Сбросить</button>
-        <button id="save" type="button">Сохранить</button>
+        <span class="dirty-flag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+          Есть несохранённые изменения
+        </span>
+        <span class="spacer"></span>
+        <button id="reset" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          Сбросить
+        </button>
+        <button id="save" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          Сохранить
+        </button>
       </footer>
     </main>
 

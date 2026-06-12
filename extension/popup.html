@@ -1,73 +1,60 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ScreenVibe</title>
-    <style>
-      body {
-        width: 260px;
-        margin: 0;
-        padding: 14px;
-        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        color: #17202a;
-      }
-
-      h1 {
-        margin: 0 0 10px;
-        font-size: 16px;
-      }
-
-      button {
-        width: 100%;
-        border: 1px solid #cbd5e1;
-        border-radius: 7px;
-        background: #ffffff;
-        padding: 10px;
-        margin: 6px 0;
-        font: inherit;
-        font-weight: 700;
-        cursor: pointer;
-      }
-
-      button.primary {
-        border-color: #1864ab;
-        background: #1864ab;
-        color: #ffffff;
-      }
-
-      p {
-        margin: 10px 0 0;
-        color: #64748b;
-        font-size: 12px;
-        line-height: 1.4;
-      }
-
-      #status {
-        min-height: 18px;
-        margin: 8px 0 0;
-        color: #475569;
-        font-size: 12px;
-        line-height: 1.4;
-        overflow-wrap: anywhere;
-      }
-
-      button:disabled {
-        cursor: wait;
-        opacity: 0.68;
-      }
-
-      .warn {
-        color: #b45309;
-      }
-    </style>
+    <link rel="stylesheet" href="popup.css">
   </head>
   <body>
-    <h1>ScreenVibe</h1>
-    <button class="primary" id="capture" type="button">Сделать скриншот</button>
-    <button id="options" type="button">Настройки</button>
+    <div class="head">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="13" rx="2"/>
+          <path d="M8 21h8M12 17v4"/>
+          <path d="m9 10 2 2 4-4"/>
+        </svg>
+      </span>
+      <h1>ScreenVibe</h1>
+      <label class="switch-toggle" title="Включить/выключить">
+        <input id="enabledToggle" type="checkbox">
+        <span class="track"></span>
+      </label>
+    </div>
+
+    <div class="status-card">
+      <div class="status-row">
+        <span class="dot" id="stateDot"></span>
+        <span class="label">Состояние</span>
+        <span class="value" id="stateValue">—</span>
+      </div>
+      <div class="status-row">
+        <span class="dot" id="providerDot"></span>
+        <span class="label">Провайдер</span>
+        <span class="value" id="providerValue">—</span>
+      </div>
+      <div class="status-row">
+        <span class="dot" id="tokenDot"></span>
+        <span class="label">Токен</span>
+        <span class="value" id="tokenValue">—</span>
+      </div>
+      <div class="status-row">
+        <span class="dot" id="siteDot"></span>
+        <span class="label">Текущий сайт</span>
+        <span class="value" id="siteValue">—</span>
+      </div>
+    </div>
+
+    <button class="primary" id="capture" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      Сделать скриншот
+    </button>
+    <button id="options" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Настройки
+    </button>
+
     <div id="status" role="status"></div>
-    <p>Opencode GO использует фиксированную модель kimi-k2.6 при наличии токена.</p>
     <script src="popup.js"></script>
   </body>
 </html>
