@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ScreenVibe</title>
+    <style>
+      body {
+        width: 260px;
+        margin: 0;
+        padding: 14px;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #17202a;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: 16px;
+      }
+
+      button {
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        background: #ffffff;
+        padding: 10px;
+        margin: 6px 0;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      button.primary {
+        border-color: #1864ab;
+        background: #1864ab;
+        color: #ffffff;
+      }
+
+      p {
+        margin: 10px 0 0;
+        color: #64748b;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      #status {
+        min-height: 18px;
+        margin: 8px 0 0;
+        color: #475569;
+        font-size: 12px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+
+      button:disabled {
+        cursor: wait;
+        opacity: 0.68;
+      }
+
+      .warn {
+        color: #b45309;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ScreenVibe</h1>
+    <button class="primary" id="capture" type="button">Сделать скриншот</button>
+    <button id="options" type="button">Настройки</button>
+    <div id="status" role="status"></div>
+    <p>Opencode GO использует фиксированную модель kimi-k2.6 при наличии токена.</p>
+    <script src="popup.js"></script>
+  </body>
+</html>

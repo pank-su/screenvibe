@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ScreenVibe Settings</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div>
+          <h1>ScreenVibe</h1>
+          <p>Скриншот страницы, ответ модели и оверлей поверх сайта.</p>
+        </div>
+        <label class="switch">
+          <input id="enabled" type="checkbox">
+          <span>Включено</span>
+        </label>
+      </header>
+
+      <section class="panel">
+        <h2>Сайты и запуск</h2>
+        <label>
+          <span>Где работает расширение</span>
+          <textarea id="sitePatterns" rows="4" spellcheck="false"></textarea>
+          <small>По одному правилу на строку. Поддерживаются `*`, `https://example.com/*`, `example.com`.</small>
+        </label>
+
+        <div class="grid two">
+          <label class="switch inline">
+            <input id="autoOnUrlChange" type="checkbox">
+            <span>Делать скриншот при смене ссылки</span>
+          </label>
+          <label>
+            <span>Задержка после смены ссылки, мс</span>
+            <input id="urlChangeDelayMs" type="number" min="200" max="10000" step="100">
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Провайдер</h2>
+        <label>
+          <span>Провайдер</span>
+          <select id="provider">
+            <option value="opencodeGo">Opencode GO</option>
+            <option value="openRouter">OpenRouter</option>
+          </select>
+        </label>
+        <div class="button-row">
+          <button id="openRouterRefresh" type="button">Обновить vision-модели OpenRouter</button>
+        </div>
+
+        <div class="provider-block" data-provider-block="opencodeGo">
+          <div class="notice">
+            Для Opencode GO используется только модель <strong>kimi-k2.6</strong>.
+          </div>
+          <label>
+            <span>Model</span>
+            <input id="opencodeModel" type="text" value="kimi-k2.6" readonly spellcheck="false">
+          </label>
+          <label>
+            <span>Opencode GO token</span>
+            <input id="opencodeToken" type="password" autocomplete="off">
+          </label>
+          <label>
+            <span>Endpoint</span>
+            <input id="opencodeEndpoint" type="url" spellcheck="false">
+          </label>
+        </div>
+
+        <div class="provider-block" data-provider-block="openRouter">
+          <div class="notice">
+            OpenRouter принимает модель в формате `provider/model` и отправляет скриншот как image input с текстовым output.
+          </div>
+          <label>
+            <span>OpenRouter API key</span>
+            <input id="openRouterToken" type="password" autocomplete="off">
+          </label>
+          <label>
+            <span>Endpoint</span>
+            <input id="openRouterEndpoint" type="url" spellcheck="false">
+          </label>
+          <label>
+            <span>Model</span>
+            <input id="openRouterModel" type="text" list="openRouterModels" spellcheck="false">
+            <datalist id="openRouterModels"></datalist>
+          </label>
+        </div>
+
+        <div class="grid two">
+          <label>
+            <span>Temperature</span>
+            <input id="temperature" type="number" min="0" max="2" step="0.1">
+          </label>
+        </div>
+
+        <label>
+          <span>Промпт</span>
+          <textarea id="prompt" rows="5"></textarea>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Горячие клавиши, мышь и gestures</h2>
+        <div class="notice">
+          Браузерные команды задаются в `chrome://extensions/shortcuts`. Ниже настраиваются сочетания, которые работают внутри страницы.
+        </div>
+
+        <div class="grid two">
+          <label>
+            <span>Сделать скриншот</span>
+            <input id="captureHotkey" type="text" spellcheck="false">
+          </label>
+          <label>
+            <span>Скрыть/показать надпись</span>
+            <input id="hideHotkey" type="text" spellcheck="false">
+          </label>
+        </div>
+
+        <div class="subpanel">
+          <label class="switch inline">
+            <input id="mouseEnabled" type="checkbox">
+            <span>Запуск по кнопке мыши</span>
+          </label>
+          <div class="grid two">
+            <label>
+              <span>Кнопка</span>
+              <select id="mouseButton">
+                <option value="middle">Средняя</option>
+                <option value="right">Правая</option>
+                <option value="left">Левая</option>
+              </select>
+            </label>
+            <div class="checks" aria-label="Модификаторы мыши">
+              <label><input id="mouseCtrl" type="checkbox"> Ctrl</label>
+              <label><input id="mouseAlt" type="checkbox"> Alt</label>
+              <label><input id="mouseShift" type="checkbox"> Shift</label>
+              <label><input id="mouseMeta" type="checkbox"> Meta</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="subpanel">
+          <label class="switch inline">
+            <input id="toggleMouseEnabled" type="checkbox">
+            <span>Показ/скрытие по клику</span>
+          </label>
+          <div class="grid two">
+            <label>
+              <span>Кнопка</span>
+              <select id="toggleMouseButton">
+                <option value="left">Левая</option>
+                <option value="middle">Средняя</option>
+                <option value="right">Правая</option>
+              </select>
+            </label>
+            <div class="checks" aria-label="Модификаторы показа и скрытия">
+              <label><input id="toggleMouseCtrl" type="checkbox"> Ctrl</label>
+              <label><input id="toggleMouseAlt" type="checkbox"> Alt</label>
+              <label><input id="toggleMouseShift" type="checkbox"> Shift</label>
+              <label><input id="toggleMouseMeta" type="checkbox"> Meta</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="subpanel">
+          <label class="switch inline">
+            <input id="gestureEnabled" type="checkbox">
+            <span>Запуск mouse gesture правой кнопкой</span>
+          </label>
+          <label>
+            <span>Gesture</span>
+            <select id="gesturePattern">
+              <option value="right,left">Вправо, влево</option>
+              <option value="left,right">Влево, вправо</option>
+              <option value="down,up">Вниз, вверх</option>
+              <option value="up,down">Вверх, вниз</option>
+              <option value="right,down">Вправо, вниз</option>
+              <option value="left,down">Влево, вниз</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Визуальные настройки</h2>
+        <div class="grid two">
+          <label>
+            <span>Позиция</span>
+            <select id="position">
+              <option value="bottom-center">Снизу по центру</option>
+              <option value="top-center">Сверху по центру</option>
+              <option value="bottom-right">Снизу справа</option>
+              <option value="bottom-left">Снизу слева</option>
+            </select>
+          </label>
+          <label>
+            <span>Тема</span>
+            <select id="theme">
+              <option value="dark">Темная</option>
+              <option value="light">Светлая</option>
+            </select>
+          </label>
+          <label>
+            <span>Ширина, px</span>
+            <input id="width" type="number" min="280" max="1200" step="10">
+          </label>
+          <label>
+            <span>Размер текста, px</span>
+            <input id="fontSize" type="number" min="12" max="28" step="1">
+          </label>
+          <label>
+            <span>Непрозрачность, %</span>
+            <input id="opacity" type="number" min="35" max="100" step="1">
+          </label>
+          <label>
+            <span>Тень, %</span>
+            <input id="shadow" type="number" min="0" max="100" step="1">
+          </label>
+          <label>
+            <span>Качество скриншота</span>
+            <input id="screenshotQuality" type="number" min="40" max="95" step="1">
+          </label>
+        </div>
+        <label class="switch inline">
+          <input id="indicatorEnabled" type="checkbox">
+          <span>Показывать индикацию: скриншот есть / нет</span>
+        </label>
+      </section>
+
+      <footer class="actions">
+        <span id="status" role="status"></span>
+        <button id="reset" type="button">Сбросить</button>
+        <button id="save" type="button">Сохранить</button>
+      </footer>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

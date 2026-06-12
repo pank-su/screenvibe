@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "ScreenVibe",
+  "description": "Captures the current page and shows an AI answer as an on-page overlay.",
+  "version": "0.1.0",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "katex.min.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["katex.min.css"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_title": "ScreenVibe",
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "capture-screen": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "Capture the current tab and ask AI"
+    },
+    "toggle-overlay": {
+      "suggested_key": {
+        "default": "Alt+Shift+H",
+        "mac": "Command+Shift+H"
+      },
+      "description": "Hide or show the ScreenVibe overlay"
+    }
+  }
+}
